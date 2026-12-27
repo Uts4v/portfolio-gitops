@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: backend-projects
-          image: ghcr.io/uts4v/portfolio-backend-projects:74cdd8d
+          image: ghcr.io/uts4v/portfolio-backend-projects:e41d2f3
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
