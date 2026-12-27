@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: frontend-portfolio
-          image: ghcr.io/uts4v/portfolio-frontend-portfolio:e41d2f3
+          image: ghcr.io/uts4v/portfolio-frontend-portfolio:9650198
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
