@@ -32,7 +32,7 @@ spec:
     - name: frontend-blog
       priority: 20
       match:
-        hosts: ["blog.localhost"]
+        hosts: ["blog.utsavshrestha101.com.np"]
         paths: ["/*"]
       backends:
         - serviceName: frontend-blog
