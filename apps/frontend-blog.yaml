@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-blog
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-blog
+  template:
+    metadata:
+      labels:
+        app: frontend-blog
+    spec:
+      containers:
+        - name: frontend-blog
+          image: portfolio/frontend-blog:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-blog
+spec:
+  selector:
+    app: frontend-blog
+  ports:
+    - port: 80
+      targetPort: 80

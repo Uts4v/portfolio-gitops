@@ -1,0 +1,39 @@
+apiVersion: apisix.apache.org/v2
+kind: ApisixRoute
+metadata:
+  name: portfolio-routes
+spec:
+  ingressClassName: apisix
+  http:
+    - name: frontend-portfolio
+      priority: 0
+      match:
+        paths: ["/*"]
+      backends:
+        - serviceName: frontend-portfolio
+          servicePort: 80
+
+    - name: backend-projects
+      priority: 10
+      match:
+        paths: ["/api/projects", "/api/projects/*"]
+      backends:
+        - serviceName: backend-projects
+          servicePort: 80
+
+    - name: backend-auth
+      priority: 10
+      match:
+        paths: ["/api/auth/*"]
+      backends:
+        - serviceName: backend-auth
+          servicePort: 80
+
+    - name: frontend-blog
+      priority: 20
+      match:
+        hosts: ["blog.localhost"]
+        paths: ["/*"]
+      backends:
+        - serviceName: frontend-blog
+          servicePort: 80

@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-projects
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend-projects
+  template:
+    metadata:
+      labels:
+        app: backend-projects
+    spec:
+      containers:
+        - name: backend-projects
+          image: portfolio/backend-projects:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-projects
+spec:
+  selector:
+    app: backend-projects
+  ports:
+    - port: 80
+      targetPort: 5000
