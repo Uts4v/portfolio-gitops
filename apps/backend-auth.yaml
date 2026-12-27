@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: backend-auth
-          image: portfolio/backend-auth:dev
+          image: ghcr.io/uts4v/portfolio-backend-auth:74cdd8d
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
